@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudFlow - Reset Vault Password</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="auth.js" defer></script>
+</head>
+<body data-theme="dark">
+    <div id="toast-container"></div>
+    <div id="auth-view" class="view-panel active">
+        <div class="auth-container glass-effect" style="max-width: 400px;">
+            <div class="auth-header" style="text-align: center;">
+                <i class="fa-solid fa-vault" style="color: var(--accent-yellow); font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                <h2>Reset Vault Password</h2>
+                <p>Verify your main account credentials to reset.</p>
+            </div>
+            <form id="vault-reset-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-user-lock"></i>
+                    <input type="password" id="main-password" placeholder="Main Account Password" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-key" style="color:var(--accent-yellow);"></i>
+                    <input type="password" id="new-vault-password" placeholder="New Vault Password" required minlength="4">
+                </div>
+                <button type="submit" class="btn-primary" style="background:var(--accent-yellow); color:#000;">Confirm Reset</button>
+            </form>
+            <p class="auth-toggle"><a href="vaultlogin.html" style="color:var(--text-muted); text-decoration:none;">Cancel</a></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudFlow</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div id="toast-container"></div>
+
+    <!-- Auth View Removed -->
+
+    <!-- Main App Layout -->
+    <div id="app-wrapper" class="view-panel" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-cloud"></i>
+                <h2>CloudFlow</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-label">Main</p>
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i class="fa-solid fa-house"></i> Home
+                </a>
+                <a href="#" class="nav-item" data-view="my-files">
+                    <i class="fa-solid fa-folder-open"></i> My Files
+                </a>
+
+                <p class="nav-label">Categories</p>
+                <a href="#" class="nav-item category-nav" data-category="photos" data-view="category">
+                    <i class="fa-solid fa-image"></i> Photos
+                </a>
+                <a href="#" class="nav-item category-nav" data-category="videos" data-view="category">
+                    <i class="fa-solid fa-video"></i> Videos
+                </a>
+                <a href="#" class="nav-item category-nav" data-category="music" data-view="category">
+                    <i class="fa-solid fa-music"></i> Music
+                </a>
+                <a href="#" class="nav-item category-nav" data-category="documents" data-view="category">
+                    <i class="fa-solid fa-file-alt"></i> Documents
+                </a>
+
+                <p class="nav-label">Private & Insights</p>
+                <a href="#" class="nav-item" data-view="private-vault">
+                    <i class="fa-solid fa-vault"></i> Private Vault
+                </a>
+                <a href="#" class="nav-item" data-view="analytics">
+                    <i class="fa-solid fa-chart-pie"></i> Storage Analytics
+                </a>
+
+                <p class="nav-label">Information</p>
+                <a href="#" class="nav-item" data-view="about">
+                    <i class="fa-solid fa-circle-info"></i> About
+                </a>
+                <a href="#" class="nav-item" data-view="security">
+                    <i class="fa-solid fa-shield-halved"></i> Security
+                </a>
+                <a href="#" class="nav-item" data-view="overview">
+                    <i class="fa-solid fa-book-open"></i> Overview
+                </a>
+            </nav>
+
+            <div class="storage-widget">
+                <div class="storage-info">
+                    <span>Storage</span>
+                    <span id="storage-percentage-text">0% full</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="storage-progress"></div>
+                </div>
+                <span class="storage-text" id="storage-subtext">0 GB of 15 GB used</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="search-wrap glass-effect">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Search files, folders...">
+                    <i class="fa-solid fa-sliders slider-icon" title="Filter Options"></i>
+                </div>
+                <div class="header-actions">
+                    <div id="offline-badge" class="badge-offline" style="display: none;">
+                        <i class="fa-solid fa-wifi"></i> Offline
+                    </div>
+                    <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button class="icon-btn" title="Activity Log" id="activity-btn">
+                        <i class="fa-solid fa-bell"></i>
+                    </button>
+                    <div class="user-profile" style="display: flex; align-items: center; gap: 0.8rem;">
+                        <div class="avatar" id="user-avatar">U</div>
+                        <span id="dropdown-username" style="font-weight: 500;">User</span>
+                        <button id="logout-btn" title="Logout"
+                            style="background: transparent; color: var(--accent-red); cursor: pointer; margin-left: 0.5rem; border: 1px solid var(--border-color); padding: 0.5rem 0.8rem; border-radius: 8px; font-size: 0.9rem; display: flex; align-items: center; gap: 0.4rem; transition: var(--transition);">
+                            <i class="fa-solid fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Views Container -->
+            <div class="content-container custom-scrollbar">
+
+                <!-- View: Dashboard -->
+                <section id="view-dashboard" class="ui-view active">
+                    <div class="view-header">
+                        <h2>Welcome back!</h2>
+                        <button class="btn-primary" id="dash-upload-btn">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Upload File
+                        </button>
+                    </div>
+
+                    <div class="quick-stats-grid">
+                        <div class="stat-card glass-effect">
+                            <i class="fa-solid fa-file icon-blue"></i>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-total-files">0</span>
+                                <span class="stat-label">Total Files</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-effect">
+                            <i class="fa-solid fa-image icon-purple"></i>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-photos">0</span>
+                                <span class="stat-label">Photos</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-effect">
+                            <i class="fa-solid fa-vault icon-yellow"></i>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-private">0</span>
+                                <span class="stat-label">Private Files</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">Quick Access</h3>
+                    <div class="file-grid" id="quick-access-grid">
+                        <!-- Skeleton or files inserted via JS -->
+                    </div>
+
+                    <h3 class="section-title">Recent Files</h3>
+                    <div class="file-list-view" id="recent-files-list">
+                        <!-- List inserted JS -->
+                    </div>
+                </section>
+
+                <!-- View: Generic Files (My Files, Categories) -->
+                <section id="view-files" class="ui-view">
+                    <div class="view-header">
+                        <h2 id="files-view-title">My Files</h2>
+                        <div class="files-actions">
+                            <button class="icon-btn active" id="btn-grid-view"><i
+                                    class="fa-solid fa-table-cells-large"></i></button>
+                            <button class="icon-btn" id="btn-list-view"><i class="fa-solid fa-list"></i></button>
+                            <button class="btn-primary" id="files-upload-btn">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Upload
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Area (hidden by default) -->
+                    <div id="filter-bar" class="filter-bar glass-effect" style="display: none;">
+                        <select id="filter-type">
+                            <option value="all">All Types</option>
+                            <option value="image">Images</option>
+                            <option value="video">Videos</option>
+                            <option value="audio">Music</option>
+                            <option value="document">Documents</option>
+                        </select>
+                        <select id="filter-size">
+                            <option value="any">Any Size</option>
+                            <option value="small">Small (< 1MB)</option>
+                            <option value="medium">Medium (1-10MB)</option>
+                            <option value="large">Large (> 10MB)</option>
+                        </select>
+                    </div>
+
+                    <!-- Dropzone -->
+                    <div id="dropzone" class="dropzone">
+                        <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                        <p>Drag & Drop files here or click to browse</p>
+                        <input type="file" id="file-input" multiple style="display:none;">
+                    </div>
+
+                    <!-- Progress Area -->
+                    <div id="upload-progress-container" class="upload-progress-container" style="display:none;">
+                        <!-- Progress items will go here -->
+                    </div>
+
+                    <div class="files-container grid-view" id="main-files-container">
+                        <!-- Dynamic files render -->
+                    </div>
+                </section>
+
+                <!-- View: Analytics -->
+                <section id="view-analytics" class="ui-view">
+                    <div class="view-header">
+                        <h2>Storage Analytics</h2>
+                    </div>
+                    <div class="analytics-container glass-effect">
+                        <div class="chart-wrapper">
+                            <canvas id="storage-chart"></canvas>
+                        </div>
+                        <div class="analytics-details">
+                            <h3>Analytics Overview</h3>
+                            <ul id="analytics-list"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- View: Static Text (About/Security/Overview) -->
+                <section id="view-static" class="ui-view">
+                    <div class="glass-effect text-card" id="static-content-container">
+                        <!-- Content inserted dynamically based on tab -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Preview Modal -->
+    <div class="modal preview-modal" id="preview-modal">
+        <div class="modal-content glass-effect">
+            <span class="close-modal">&times;</span>
+            <div id="preview-container"></div>
+            <h3 id="preview-filename" class="text-center" style="margin-top:1rem;"></h3>
+        </div>
+    </div>
+
+    <!-- Vault Auth Modal Removed -->
+
+    <!-- Share Modal -->
+    <div class="modal share-modal" id="share-modal">
+        <div class="modal-content glass-effect" style="max-width: 500px;">
+            <span class="close-modal">&times;</span>
+            <h3>Share Fie</h3>
+            <p>Generate a shareable link</p>
+            <div class="share-box">
+                <input type="text" id="share-link-input" readonly>
+                <button class="btn-primary" id="copy-link-btn"><i class="fa-solid fa-copy"></i> Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

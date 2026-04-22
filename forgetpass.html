@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudFlow - Reset Password</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="auth.js" defer></script>
+</head>
+<body data-theme="dark">
+    <div id="toast-container"></div>
+    <div id="auth-view" class="view-panel active">
+        <div class="auth-container glass-effect">
+            <div class="auth-header">
+                <i class="fa-solid fa-cloud" style="color: var(--primary); font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                <h2>Reset Password</h2>
+                <p>Recover access to your account</p>
+            </div>
+            
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="username" placeholder="Enter your username" required>
+            </div>
+            <button type="button" class="btn-primary" id="check-user-btn" style="margin-bottom: 1rem; width: 100%;">Find Account</button>
+
+            <form id="reset-form">
+                <div id="security-section" style="display:none; text-align:left;">
+                    <p style="color:var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">Security Question:</p>
+                    <p id="question-display" style="font-weight:600; margin-bottom: 1rem;"></p>
+                    
+                    <div class="input-group">
+                        <i class="fa-solid fa-key"></i>
+                        <input type="password" id="security-answer" placeholder="Your Answer" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="new-password" placeholder="New Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary" id="submit-reset-btn" style="width: 100%;">Confirm Reset</button>
+                </div>
+            </form>
+
+            <p class="auth-toggle" style="margin-top:1rem;">Remembered? <a href="login.html" style="color:var(--primary); text-decoration:none;">Login</a></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudFlow - Vault Unlock</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="auth.js" defer></script>
+</head>
+<body data-theme="dark">
+    <div id="toast-container"></div>
+    <div id="auth-view" class="view-panel active">
+        <div class="auth-container glass-effect" style="max-width: 400px;">
+            <div class="auth-header" style="text-align: center;">
+                <i class="fa-solid fa-vault" style="color: var(--accent-yellow); font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                <h2>Unlock Vault</h2>
+                <p>Enter your vault password to view private files.</p>
+            </div>
+            <form id="vault-login-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="vault-password" placeholder="Vault Password" required>
+                </div>
+                <button type="submit" class="btn-primary" style="background:var(--accent-yellow); color:#000;">Unlock</button>
+            </form>
+            <p class="auth-toggle">Forgot Vault Password? <a href="vaultforgetpass.html" style="color:var(--accent-yellow);">Reset it</a></p>
+            <p class="auth-toggle" style="margin-top:0.5rem;"><a href="index.html" style="color:var(--text-muted); text-decoration:none;">Cancel and Return</a></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudFlow - Sign Up</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="auth.js" defer></script>
+</head>
+<body data-theme="dark">
+    <div id="toast-container"></div>
+    <div id="auth-view" class="view-panel active">
+        <div class="auth-container glass-effect">
+            <div class="auth-header">
+                <i class="fa-solid fa-cloud" style="color: var(--primary); font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                <h2>Create Account</h2>
+                <p>Join CloudFlow secure storage</p>
+            </div>
+            <form id="signup-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <div style="border-top: 1px solid var(--border-color); margin: 1rem 0; padding-top: 1rem;">
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem; text-align: left;">For password recovery:</p>
+                    <div class="input-group">
+                        <i class="fa-solid fa-circle-question"></i>
+                        <input type="text" id="security-question" placeholder="Question (e.g. First pet's name?)" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-key"></i>
+                        <input type="password" id="security-answer" placeholder="Security Answer" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+            <p class="auth-toggle">Already have an account? <a href="login.html" style="color:var(--primary); text-decoration:none;">Login</a></p>
+        </div>
+    </div>
+</body>
+</html>
